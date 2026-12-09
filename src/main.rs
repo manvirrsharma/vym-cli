@@ -47,6 +47,10 @@ enum Commands {
     /// Code Generation (Controller, Service, Repository, Entity, etc.)
     Make(commands::make::MakeArgs),
 
+    /// Install a package or VAM module (e.g. vym install @vam/auth)
+    #[command(alias = "i")]
+    Install(commands::add::AddArgs),
+
     /// Install a package
     Add(commands::add::AddArgs),
 
@@ -108,6 +112,29 @@ fn main() {
         Commands::New(args) => commands::new::execute(args),
         Commands::Create(args) => commands::create::execute(args),
         Commands::Make(args) => commands::make::execute(args),
+        Commands::Install(args) => (|| -> Result<(), Box<dyn std::error::Error>> {
+            let mut other_pkgs = Vec::new();
+            for pkg in args.packages {
+                if let Some(vam_app) = pkg.strip_prefix("@vam/") {
+                    commands::vam::execute(commands::vam::VamArgs {
+                        action: commands::vam::VamAction::Install {
+                            app: vam_app.to_string(),
+                        },
+                    })?;
+                } else {
+                    other_pkgs.push(pkg);
+                }
+            }
+            if !other_pkgs.is_empty() {
+                commands::add::execute(commands::add::AddArgs {
+                    packages: other_pkgs,
+                    dev: args.dev,
+                    workspace: args.workspace,
+                    offline: args.offline,
+                })?;
+            }
+            Ok(())
+        })(),
         Commands::Add(args) => commands::add::execute(args),
         Commands::Remove(args) => commands::remove::execute(args),
         Commands::Update(args) => commands::update::execute(args),

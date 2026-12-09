@@ -1,6 +1,6 @@
 {
   "name": "@vyauma/vym",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Universal CLI for the Vyauma ecosystem",
   "bin": {
     "vym": "bin/vym.js"

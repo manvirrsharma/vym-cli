@@ -5,7 +5,7 @@ const path = require('path');
 const https = require('https');
 
 const pkg = require('../package.json');
-const version = process.env.VYM_VERSION || pkg.version;
+const version = process.env.VYM_VERSION || '0.1.0';
 
 function getTarget() {
   const platform = process.platform;
@@ -29,7 +29,7 @@ if (fs.existsSync(destPath)) {
 const asset = getTarget();
 const baseUrl =
   process.env.VYM_RELEASE_BASE_URL ||
-  `https://github.com/vyauma/vym-cli/releases/download/v${version}`;
+  `https://github.com/manvirrsharma/vym-cli/releases/download/v${version}`;
 const url = `${baseUrl}/${asset}`;
 
 function download(targetUrl, dest, redirects = 0) {
