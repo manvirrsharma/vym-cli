@@ -1,0 +1,29 @@
+{
+  "name": "@vyauma/vym",
+  "version": "0.1.0",
+  "description": "Universal CLI for the Vyauma ecosystem",
+  "bin": {
+    "vym": "bin/vym.js"
+  },
+  "files": [
+    "bin",
+    "scripts",
+    "README.md"
+  ],
+  "scripts": {
+    "postinstall": "node scripts/install.js"
+  },
+  "keywords": [
+    "vyauma",
+    "vym",
+    "vam",
+    "cli",
+    "vyy",
+    "dp2"
+  ],
+  "author": "Vyauma",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
