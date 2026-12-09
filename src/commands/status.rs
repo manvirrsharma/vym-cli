@@ -78,6 +78,12 @@ pub fn execute(_args: StatusArgs) -> Result<(), Box<dyn Error>> {
     println!("{}", "--------------------------------------------------".dimmed());
 
     for product in products {
+        if matches!(
+            product.id.as_str(),
+            "selectx" | "internaka" | "ovrou" | "operlly"
+        ) {
+            continue;
+        }
         if product.ports.is_empty() {
             println!("  {:<26} {:<8} [{}]", product.name, "-", "NO PORT".dimmed());
             continue;
